@@ -1,137 +1,112 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Basic layout */
+:root{
+  --nav-width: 240px;
+  --gap: 24px;
+  --bg: #f7fafc;
+  --nav-bg: #0f172a;
+  --nav-color: #e6eef8;
 }
 
-body {
-  font-family: system-ui, sans-serif;
-  background: #f7f9fc;
-  color: #111827;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color:#0b1220;
+  line-height:1.5;
 }
 
-/* NAVBAR */
-#nav-bar {
+/* Navbar always at left on large screens */
+#navbar{
   position: fixed;
+  left: 0;
   top: 0;
-  width: 100%;
-  background: white;
-  padding: 15px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-}
-
-#nav-bar ul {
-  display: flex;
-  gap: 20px;
-  list-style: none;
-}
-
-#nav-bar a {
-  text-decoration: none;
-  color: #111827;
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-#header-img {
-  width: 50px;
-}
-
-/* HERO */
-#hero {
-  margin-top: 120px;
-  text-align: center;
-  padding: 30px;
-}
-
-#hero h1 {
-  font-size: 2.6rem;
-  margin-bottom: 10px;
-}
-
-#hero p {
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-}
-
-#form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-#email {
-  padding: 10px;
-  width: 250px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-}
-
-#submit {
-  padding: 10px 20px;
-  border: none;
-  background: #2563eb;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* SECTIONS */
-.section {
-  padding: 60px 30px;
-  text-align: center;
-}
-
-.feature-item, .price-card {
-  margin: 25px auto;
-  max-width: 350px;
-}
-
-.price-card {
-  border: 1px solid #ddd;
+  bottom: 0;
+  width: var(--nav-width);
   padding: 20px;
-  border-radius: 8px;
-  background: white;
+  background: linear-gradient(180deg,var(--nav-bg), #0b1220);
+  color: var(--nav-color);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow:auto;
 }
 
-.price {
-  font-size: 1.8rem;
-  font-weight: bold;
-  margin: 8px 0;
+/* Navbar header must come first */
+#navbar > header { margin-bottom:6px; }
+#navbar h1 { font-size:1.1rem; margin:0; }
+
+/* Nav links */
+.nav-link{
+  color: var(--nav-color);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:6px;
+  display:block;
+  font-size:0.95rem;
+}
+.nav-link:focus, .nav-link:hover{
+  background: rgba(255,255,255,0.04);
+  outline: none;
 }
 
-button {
-  margin-top: 10px;
-  padding: 10px 20px;
-  border: none;
-  background: #10b981;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
+/* Main content area — clears space for fixed navbar */
+#main-doc{
+  margin-left: calc(var(--nav-width) + var(--gap));
+  padding: 36px;
+  max-width: 900px;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #e5e7eb;
-  margin-top: 40px;
+/* Sections — highlight removed */
+.main-section{
+  padding:18px;
+  margin-bottom:22px;
 }
 
-/* MEDIA QUERY */
-@media (max-width: 768px) {
-  #nav-bar ul {
-    gap: 12px;
+/* Section header */
+.main-section > header { margin-bottom:10px; }
+.main-section h2{ margin:0; font-size:1.2rem; }
+
+/* Code — highlight removed */
+code{
+  background:none;
+  padding:0;
+  border-radius:0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+}
+
+/* Preformatted code — highlight removed */
+pre{
+  background:none;
+  color:inherit;
+  padding:0;
+  border-radius:0;
+  overflow:auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+}
+
+/* Lists */
+ul{ margin: 8px 0 0 1.1rem; }
+
+/* Responsive — navbar moves to top on small screens */
+@media (max-width: 720px) {
+  #navbar{
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    width: 100%;
+    flex-direction:row;
+    align-items:center;
+    padding:12px;
+    gap:8px;
+    overflow-x:auto;
   }
-
-  #hero h1 {
-    font-size: 2rem;
-  }
-
-  #email {
-    width: 80%;
-  }
+  #navbar > header { order: -1; flex: 0 0 auto; margin-right:12px; }
+  .nav-link{ white-space:nowrap; padding:6px 8px; flex:0 0 auto;}
+  #main-doc{ margin-left: 0; padding: 18px; }
 }
+
+/* Focus style */
+.main-section:focus { outline: 3px dashed rgba(59,130,246,0.4); }
